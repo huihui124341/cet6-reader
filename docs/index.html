@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f0">
+  <meta name="description" content="复习英语六级，点一个单词查义，划一行英文看中文。">
+  <title>六级点读</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="local-translation.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbol-sheet" aria-hidden="true">
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m12-4v3a1 1 0 0 1-1 1h-3M8 9h8m-8 3h8m-8 3h5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v14M3 5c3-1.4 6.3-1 9 1 2.7-2 6-2.4 9-1v14c-3-1.4-6.3-1-9 1-2.7-2-6-2.4-9-1z"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+  <symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8m-8 4h6"/></symbol>
+  <symbol id="cursor" viewBox="0 0 24 24"><path d="M5 3v16l4-4h6zM10 14l3 6"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m14 6 4 4m-13 9 4-1 10-10-4-4L5 14z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h4"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#scan"/></svg></span>
+      <span>六级点读</span>
+      <span class="brand-en" lang="en">CET-6 READER</span>
+    </div>
+    <div class="top-hint"><span lang="en">EN</span><span class="hairline"></span>英译中</div>
+  </div>
+</header>
+<main class="workspace">
+  <nav class="rail" aria-label="学习工具">
+    <div class="navigation">
+      <button class="nav-button active" id="readingNav" aria-current="page"><svg class="icon"><use href="#book"/></svg>阅读工作台</button>
+      <button class="nav-button" id="savedNav"><svg class="icon"><use href="#saved"/></svg>生词本<span class="nav-count" id="savedCount">0</span></button>
+    </div>
+    <div class="rail-material">
+      <h2>学习材料</h2>
+      <button class="material-button active" id="demoNav"><svg class="icon"><use href="#file"/></svg><span>六级阅读示例</span></button>
+      <button class="material-button" id="customNav" hidden><svg class="icon"><use href="#file"/></svg><span id="customLabel">我的阅读</span></button>
+    </div>
+    <div class="rail-foot">
+      <span class="rail-mark"><svg class="icon"><use href="#scan"/></svg></span>
+      <div><strong>做完题，再点读</strong><span>遇到生词或长难句时查一查。</span></div>
+    </div>
+  </nav>
+  <section class="stage" id="readingView" aria-label="阅读工作台">
+    <div class="stage-heading">
+      <div><h1>阅读工作台</h1><p>点词查释义，划过英文看中文。</p></div>
+      <div class="import-actions">
+        <button type="button" class="button primary" id="pasteOpen"><svg class="icon"><use href="#paste"/></svg>粘贴原文</button>
+      </div>
+    </div>
+    <div class="reading-grid">
+      <section class="reader-card">
+        <div class="reader-toolbar">
+          <div class="segmented" role="group" aria-label="阅读模式">
+            <button id="wordMode" type="button" aria-pressed="true"><svg class="icon"><use href="#cursor"/></svg>点词</button>
+            <button id="lineMode" type="button" aria-pressed="false"><svg class="icon"><use href="#line"/></svg>划句</button>
+          </div>
+          <div class="reader-tools">
+            <button type="button" class="icon-button" id="editOpen" title="编辑文字" aria-label="编辑文字" hidden><svg class="icon"><use href="#edit"/></svg></button>
+          </div>
+        </div>
+        <div class="reading-paper">
+          <div class="document-label" id="docLabel">六级阅读 · 示例文章</div>
+          <h2 id="docTitle" lang="en">The Art of Paying Attention</h2>
+          <div id="surface" class="surface" lang="en"></div>
+        </div>
+        <div class="reader-footer">
+          <span id="wordCount"></span>
+          <span id="modeHint">点击英文单词查看释义</span>
+        </div>
+      </section>
+      <aside class="detail" id="detail" aria-labelledby="detailHeading">
+        <div class="detail-head">
+          <div class="detail-icon"><svg class="icon"><use href="#scan"/></svg></div>
+          <h2 id="detailHeading">点读结果</h2>
+          <button type="button" class="icon-button mobile-close" id="detailClose" aria-label="关闭点读结果"><svg class="icon"><use href="#close"/></svg></button>
+        </div>
+        <div class="detail-body" id="detailBody" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="stage" id="savedView" hidden aria-labelledby="savedHeading">
+    <div class="stage-heading"><div><h1 id="savedHeading">生词本</h1><p id="savedDescription">复习阅读时收藏的单词和句子。</p></div><button type="button" class="button secondary" id="exportSaved"><svg class="icon"><use href="#copy"/></svg>导出 CSV</button></div>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="pasteDialog">
+  <form id="pasteForm">
+    <div class="dialog-head"><h2 id="pasteTitle">粘贴英文原文</h2><button type="button" data-close="pasteDialog" class="icon-button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+    <p>可以粘贴六级阅读文章、题目或选项。</p>
+    <label class="field-label" for="materialTitle">材料名称（选填）</label>
+    <input id="materialTitle" maxlength="80" placeholder="例如：六级阅读练习">
+    <label class="field-label" for="materialText">英文原文</label>
+    <textarea id="materialText" lang="en" rows="8" maxlength="60000" required placeholder="Paste your English text here…"></textarea>
+    <div class="dialog-actions"><button type="button" data-close="pasteDialog" class="button secondary">取消</button><button type="submit" class="button primary">开始点读</button></div>
+  </form>
+</dialog>
+</body>
+</html>
